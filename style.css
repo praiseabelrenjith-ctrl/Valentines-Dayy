@@ -1,0 +1,171 @@
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  animation: pageFade 1.2s ease;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 600px;
+  animation: fadeIn 1.5s ease;
+  backdrop-filter: blur(2px);
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* ===== PARAGRAPH ===== */
+p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+/* ===== VALENTINE SCRIPT TEXT ===== */
+.valentine-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  color: #ff2e63;
+  margin-bottom: 15px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #ff416c;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ff1e56;
+  transform: scale(1.05);
+}
+
+/* ===== OPTIONS (YES/NO etc) ===== */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 25px 0;
+  opacity: 0.8;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ff4b6e;
+  margin: 0 10px;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+/* ===== BUTTERFLIES ===== */
+.real-butterfly {
+  position: fixed;
+  font-size: 58px;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: left 5s ease-in-out, top 5s ease-in-out;
+  animation: wingFlap 0.7s ease-in-out infinite;
+  z-index: 3;
+}
+
+/* ===== SHAKE EFFECT ===== */
+.shake {
+  animation: shake 0.35s;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wingFlap {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.85) rotate(5deg);
+  }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-10px); }
+  80% { transform: translateX(10px); }
+  100% { transform: translateX(0); }
+}

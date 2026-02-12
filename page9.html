@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Even If</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #8b0033, #b3124d);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+      transition: background 4s ease;
+    }
+
+    body.hope {
+      background: linear-gradient(135deg, #c2185b, #ff6f91);
+    }
+
+    .container {
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(18px);
+      font-size: 1.3rem;
+      margin: 14px 0;
+      transition: all 0.8s ease;
+    }
+
+    .line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .promise {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 1s ease;
+      text-shadow: 0 0 12px rgba(255,255,255,0.6);
+    }
+
+    .promise.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .btn {
+      margin-top: 40px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #c2185b;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="container">
+
+  <div class="line">Even if things become complicated</div>
+  <div class="line">Even if we have to be careful</div>
+  <div class="line">Even if it’s quiet</div>
+  <div class="line">Even if everything is against us</div>
+  <div class="line">Even if things don’t go the way we plan</div>
+
+  <div class="promise">
+    We will make everything work.<br><br>
+    I PROMISE TO BE FOREVER WITH YOU<br>
+    AND NEVER LEAVE YOUR SIDE.<br><br>
+    God is with us — we won’t be separated.
+  </div>
+
+  <button class="btn" onclick="goNext()">Next Page →</button>
+
+</div>
+
+<script>
+  // 🎵 Music persistence
+  const music = document.getElementById("bgMusic");
+
+  if (localStorage.getItem("musicPlaying") === "true") {
+    music.play().catch(() => {});
+  } else {
+    music.play().then(() => {
+      localStorage.setItem("musicPlaying", "true");
+    }).catch(() => {});
+  }
+
+  const lines = document.querySelectorAll(".line");
+  const promise = document.querySelector(".promise");
+  const btn = document.querySelector(".btn");
+
+  lines.forEach((line, index) => {
+    setTimeout(() => {
+      line.classList.add("show");
+    }, index * 900);
+  });
+
+  setTimeout(() => {
+    document.body.classList.add("hope");
+    promise.classList.add("show");
+
+    if (navigator.vibrate) {
+      navigator.vibrate(40);
+    }
+  }, lines.length * 900 + 600);
+
+  setTimeout(() => {
+    btn.classList.add("show");
+  }, lines.length * 900 + 2000);
+
+  function goNext() {
+    window.location.href = "page10.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  background: black;
+}
+
+/* Background Photo */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url("for.jpg") center/cover no-repeat;
+  filter: blur(4px) brightness(0.6);
+}
+
+/* Rose Gold Overlay */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,182,193,0.25), rgba(212,175,55,0.25));
+}
+
+/* Text Container */
+.text-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #f8e7e7;
+  width: 80%;
+}
+
+.line {
+  font-size: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1.5s ease;
+  margin: 20px 0;
+  letter-spacing: 1px;
+}
+
+/* Final Glow */
+.glow {
+  text-shadow: 0 0 10px rgba(255,192,203,0.8),
+               0 0 20px rgba(212,175,55,0.8);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="text-box">
+  <div class="line" id="l1">I Will Love You Forever</div>
+  <div class="line" id="l2">I Will Love You Till My Grave And Even After That..</div>
+  <div class="line glow" id="l3">I LovEEE Youu So Much.. ❤️</div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("l1").style.opacity = "1";
+  document.getElementById("l1").style.transform = "translateY(0)";
+}, 1000);
+
+setTimeout(() => {
+  document.getElementById("l2").style.opacity = "1";
+  document.getElementById("l2").style.transform = "translateY(0)";
+}, 3500);
+
+setTimeout(() => {
+  document.getElementById("l3").style.opacity = "1";
+  document.getElementById("l3").style.transform = "translateY(0)";
+}, 6500);
+</script>
+
+</body>
+</html>

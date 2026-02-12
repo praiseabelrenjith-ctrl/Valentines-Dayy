@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Question</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/bg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>One question.</h1>
+
+  <p>
+    Do you believe what we have<br>
+    is worth choosing again and again?
+  </p>
+
+  <a class="btn" href="page3.html">Yes 💖</a>
+  <br><br>
+  <a class="btn" href="#" onclick="noClicked()">No 🙄</a>
+</div>
+
+<script>
+  const music = document.getElementById("bgMusic");
+
+  // Resume music if already started
+  if (localStorage.getItem("musicOn") === "yes") {
+    music.volume = 0.45;
+    music.play().catch(() => {});
+  }
+
+  function noClicked() {
+    alert("How Dare You Baby Girl😼?? You wouldn’t be here if you didn’t 😉❤️\nNow choose properly 😌✨");
+  }
+</script>
+
+</body>
+</html>

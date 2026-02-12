@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Cord of Three Strands</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f6f2ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .wrapper {
+      text-align: center;
+      max-width: 90%;
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 14px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    img.show {
+      opacity: 1;
+    }
+
+    .final-text {
+      margin-top: 22px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #444;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .final-text.show {
+      opacity: 1;
+    }
+
+    .next-btn {
+      margin-top: 30px;
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      background: #ff4b6e;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .next-btn.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <img id="image" src="cord1.jpg" class="show" />
+  <div id="finalText" class="final-text">
+    Bound by love. Held by faith.
+  </div>
+  <button id="nextBtn" class="next-btn" onclick="goNext()">Nexttt! ❤️</button>
+</div>
+
+<script>
+  const images = [
+    "cord1.jpg",
+    "cord2.jpg",
+    "cord3.jpg",
+    "cord4.jpg"
+  ];
+
+  let index = 0;
+  const img = document.getElementById("image");
+  const text = document.getElementById("finalText");
+  const btn = document.getElementById("nextBtn");
+
+  document.body.addEventListener("click", () => {
+    if (index >= images.length - 1) return;
+
+    index++;
+    img.classList.remove("show");
+
+    setTimeout(() => {
+      img.src = images[index];
+      img.classList.add("show");
+
+      if (index === images.length - 1) {
+        setTimeout(() => {
+          text.classList.add("show");
+          setTimeout(() => {
+            btn.classList.add("show");
+          }, 1200);
+        }, 2000);
+      }
+    }, 500);
+  });
+
+  function goNext() {
+    window.location.href = "page12.html"; // or final page
+  }
+</script>
+
+</body>
+</html>

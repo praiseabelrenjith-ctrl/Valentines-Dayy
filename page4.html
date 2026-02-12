@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How Long Have We Been Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/bg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Okay… one small test 😌</h1>
+
+  <div class="divider">❤️</div>
+
+  <p class="soft-text">
+    How many days have we been choosing<br>
+    <b>each other</b>, babeee? 💞<br>
+    <small>(Since 16th October 2023)</small>
+  </p>
+
+  <div class="options">
+    <button class="btn option" onclick="wrongAnswer()">836 days</button>
+    <button class="btn option" onclick="wrongAnswer()">838 days</button>
+    <button class="btn option" id="correctBtn" onclick="correctAnswer()">Loading…</button>
+    <button class="btn option" onclick="wrongAnswer()">844 days</button>
+  </div>
+</div>
+
+<script>
+  /* -------- MUSIC RESUME LOGIC -------- */
+  const music = document.getElementById("bgMusic");
+
+  if (localStorage.getItem("musicOn") === "yes") {
+    const savedTime = localStorage.getItem("musicTime");
+    music.currentTime = savedTime ? parseFloat(savedTime) : 0;
+    music.volume = 0.45;
+    music.play().catch(() => {});
+  }
+
+  setInterval(() => {
+    if (!music.paused) {
+      localStorage.setItem("musicTime", music.currentTime);
+    }
+  }, 500);
+
+  /* -------- EXISTING LOGIC (UNCHANGED) -------- */
+  const startDate = new Date("2023-10-16");
+
+  function calculateDays() {
+    const today = new Date();
+    const diffTime = today - startDate;
+    return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  }
+
+  const correctDays = calculateDays();
+  document.getElementById("correctBtn").innerText = `${correctDays} days`;
+
+  function wrongAnswer() {
+    const messages = [
+      "Are you sure? 🤨💞",
+      "Hmm… that doesn’t feel right 🤔",
+      "Try again, love 😌❤️"
+    ];
+
+    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+    alert(randomMessage);
+  }
+
+  function correctAnswer() {
+    alert(`Yessss my cutiee 😭❤️\nOf course you remember 🫶\n${correctDays} days of US 💞`);
+    window.location.href = "page5.html";
+  }
+</script>
+
+</body>
+</html>

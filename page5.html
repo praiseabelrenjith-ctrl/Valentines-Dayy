@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/bg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1 class="valentine-text">Will you be my Valentine? 💘</h1>
+
+  <div class="options">
+    <button class="btn" id="yesBtn" onclick="goNext()">Yes 💞</button>
+    <button class="btn" id="noBtn" onclick="noOption()">No 🥺</button>
+  </div>
+</div>
+
+<!-- Butterflies -->
+<div class="real-butterfly">🦋</div>
+<div class="real-butterfly">🦋</div>
+<div class="real-butterfly">🦋</div>
+<div class="real-butterfly">🦋</div>
+<div class="real-butterfly">🦋</div>
+
+<script>
+/* -------- MUSIC RESUME LOGIC -------- */
+const music = document.getElementById("bgMusic");
+
+if (localStorage.getItem("musicOn") === "yes") {
+  const savedTime = localStorage.getItem("musicTime");
+  music.currentTime = savedTime ? parseFloat(savedTime) : 0;
+  music.volume = 0.45;
+  music.play().catch(() => {});
+}
+
+setInterval(() => {
+  if (!music.paused) {
+    localStorage.setItem("musicTime", music.currentTime);
+  }
+}, 500);
+
+/* -------- EXISTING LOGIC (UNCHANGED) -------- */
+const butterflies = document.querySelectorAll(".real-butterfly");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+function sitOnButtons() {
+  const yesRect = yesBtn.getBoundingClientRect();
+  const noRect = noBtn.getBoundingClientRect();
+
+  const textY = yesRect.top + yesRect.height / 2 - 45;
+  const coverLeft = 60;
+
+  butterflies[0].style.left =
+    yesRect.left + yesRect.width / 2 - coverLeft + "px";
+  butterflies[0].style.top = textY + "px";
+
+  butterflies[1].style.left =
+    yesRect.left + yesRect.width / 2 - coverLeft + 28 + "px";
+  butterflies[1].style.top = textY + "px";
+
+  butterflies[2].style.left =
+    noRect.left + noRect.width / 2 - coverLeft + "px";
+  butterflies[2].style.top =
+    noRect.top + noRect.height / 2 - 20 + "px";
+
+  butterflies[3].style.left =
+    noRect.left + noRect.width / 2 - coverLeft + 28 + "px";
+  butterflies[3].style.top =
+    noRect.top + noRect.height / 2 - 20 + "px";
+
+  butterflies[4].style.left = "50%";
+  butterflies[4].style.top = "14%";
+}
+
+function flyButterflies() {
+  setInterval(() => {
+    butterflies.forEach(b => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      b.style.left = x + "px";
+      b.style.top = y + "px";
+    });
+  }, 3000);
+}
+
+function noOption() {
+  alert("You shouldn't say no to your daddy😏😉❤️");
+}
+
+function goNext() {
+  window.location.href = "page6.html";
+}
+
+setTimeout(() => {
+  sitOnButtons();
+  setTimeout(flyButterflies, 1000);
+}, 500);
+</script>
+
+</body>
+</html>

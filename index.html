@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</head>
+
+<body onload="createHearts()">
+
+  <!-- Background Music (hidden) -->
+  <audio id="bgMusic" loop>
+    <source src="music/bg.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+
+    <div class="valentine-text">
+      Happy Valentine’s Day, Babe ❤️
+    </div>
+
+    <h1>Hey babe.</h1>
+
+    <p>
+      Physical cards and gifts are a no-no right now,<br>
+      so I decided to try this instead.<br><br>
+      Efforts matter, right? ❤️
+    </p>
+
+    <!-- IMPORTANT: music starts here -->
+    <a class="btn" href="page2.html" onclick="startMusic()">Proceed 💕</a>
+  </div>
+
+  <script>
+    function startMusic() {
+      const music = document.getElementById("bgMusic");
+
+      music.volume = 0.45;
+      music.play().catch(() => {
+        console.log("Autoplay blocked until interaction");
+      });
+
+      // Remember music is ON
+      localStorage.setItem("musicOn", "yes");
+    }
+  </script>
+
+</body>
+</html>
