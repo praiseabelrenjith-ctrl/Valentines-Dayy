@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>What I Admire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/bg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>What I Admire About You</h1>
+
+  <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 10px;">
+    Not just what you do — who you are.
+  </p>
+
+  <div class="divider">❤️</div>
+
+  <p class="soft-text">
+    You — fully.<br>
+    And the way you love me.
+  </p>
+
+  <a class="btn" href="page4.html">Next 💗</a>
+</div>
+
+<!-- Music Resume Script -->
+<script>
+  const music = document.getElementById("bgMusic");
+
+  if (localStorage.getItem("musicOn") === "yes") {
+    const savedTime = localStorage.getItem("musicTime");
+    music.currentTime = savedTime ? parseFloat(savedTime) : 0;
+    music.volume = 0.45;
+    music.play().catch(() => {});
+  }
+
+  setInterval(() => {
+    if (!music.paused) {
+      localStorage.setItem("musicTime", music.currentTime);
+    }
+  }, 500);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catch meee 😜</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      font-family: 'Poppins', sans-serif;
+      user-select: none;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 18px;
+      color: white;
+      font-size: 2.2rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    #runner {
+      position: absolute;
+      width: 95px;
+      border-radius: 16px;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .taunt {
+      position: absolute;
+      background: white;
+      color: #ff3366;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      display: none;
+      z-index: 4;
+      text-align: center;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      animation: fly 1s ease forwards;
+      z-index: 10;
+    }
+
+    @keyframes fly {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-90px) scale(1.8); }
+    }
+
+    .miss-text {
+      position: absolute;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      pointer-events: none;
+      animation: fly 1s ease forwards;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/bg.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Catch meee 😜</h1>
+
+<img src="1photo.jpeg" id="runner" alt="catch me">
+
+<div id="taunt" class="taunt">
+  Yeh toh tukka tha 😏<br>
+  firse pakad ke dikha 😜
+</div>
+
+<audio id="catchSound" src="catch.mp3"></audio>
+
+<script>
+/* ---------- MUSIC CONTINUATION ---------- */
+const bgMusic = document.getElementById("bgMusic");
+
+if (localStorage.getItem("musicOn") === "yes") {
+  const savedTime = localStorage.getItem("musicTime");
+  bgMusic.currentTime = savedTime ? parseFloat(savedTime) : 0;
+  bgMusic.volume = 0.45;
+  bgMusic.play().catch(() => {});
+}
+
+setInterval(() => {
+  if (!bgMusic.paused) {
+    localStorage.setItem("musicTime", bgMusic.currentTime);
+  }
+}, 500);
+
+/* ---------- GAME LOGIC (UNCHANGED) ---------- */
+const runner = document.getElementById("runner");
+const taunt = document.getElementById("taunt");
+const sound = document.getElementById("catchSound");
+
+const missLines = [
+  "Come on babe 😏",
+  "Too sloww 👀",
+  "You can do it 😌❤️",
+  "Almost had me 😜",
+  "Try harder 😉🔥"
+];
+
+let phase = 1;
+let speed = 750;
+let moving = true;
+let interval;
+
+function randomPosition() {
+  if (!moving) return;
+  const x = Math.random() * (window.innerWidth - runner.offsetWidth);
+  const y = Math.random() * (window.innerHeight - runner.offsetHeight);
+  runner.style.left = x + "px";
+  runner.style.top = y + "px";
+}
+
+function startRun() {
+  interval = setInterval(randomPosition, speed);
+}
+
+function stopRun() {
+  clearInterval(interval);
+}
+
+function heartBurst(x, y) {
+  for (let i = 0; i < 8; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  }
+}
+
+function missEffect(x, y) {
+  document.body.classList.add("shake");
+  setTimeout(() => document.body.classList.remove("shake"), 350);
+
+  const text = document.createElement("div");
+  text.className = "miss-text";
+  text.innerText = missLines[Math.floor(Math.random() * missLines.length)];
+  text.style.left = x + "px";
+  text.style.top = y + "px";
+  document.body.appendChild(text);
+  setTimeout(() => text.remove(), 1000);
+}
+
+runner.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  if (phase === 1) {
+    moving = false;
+    stopRun();
+
+    taunt.style.left = runner.style.left;
+    taunt.style.top = (parseInt(runner.style.top) - 55) + "px";
+    taunt.style.display = "block";
+
+    setTimeout(() => {
+      taunt.style.display = "none";
+      runner.src = "2photo.jpeg";
+      phase = 2;
+      speed = 550;
+      moving = true;
+      startRun();
+    }, 1400);
+  } 
+  else {
+    moving = false;
+    stopRun();
+
+    sound.currentTime = 0;
+    sound.play();
+
+    document.body.classList.add("shake");
+    setTimeout(() => document.body.classList.remove("shake"), 350);
+
+    heartBurst(e.clientX, e.clientY);
+
+    setTimeout(() => {
+      window.location.href = "page7.html";
+    }, 1200);
+  }
+});
+
+document.body.addEventListener("click", (e) => {
+  if (e.target === runner) return;
+  missEffect(e.clientX, e.clientY);
+});
+
+randomPosition();
+startRun();
+</script>
+
+</body>
+</html>

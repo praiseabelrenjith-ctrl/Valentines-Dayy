@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a1a2e, #0f0f1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Container */
+.container {
+  position: relative;
+  max-width: 90%;
+}
+
+/* IMAGE */
+.photo {
+  width: 320px;
+  max-width: 85vw;
+  border-radius: 20px;
+  filter: blur(8px) brightness(0.8);
+  transform: scale(1.1);
+  transition: all 2s ease;
+  box-shadow: 0 0 0 rgba(255,255,255,0);
+}
+
+.photo.reveal {
+  filter: blur(0) brightness(1);
+  transform: scale(1);
+}
+
+.photo.glow {
+  box-shadow: 0 0 40px 15px rgba(255,215,0,0.4);
+}
+
+/* TEXT */
+.line {
+  margin-top: 30px;
+  font-size: 1.3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.5s ease;
+}
+
+.line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 0.6; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* End message */
+.end {
+  margin-top: 20px;
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.end.show {
+  opacity: 1;
+}
+
+/* FINAL BUTTON */
+.final-btn {
+  margin-top: 35px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #111;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  cursor: pointer;
+}
+
+.final-btn.show {
+  opacity: 1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <img src="final.jpg" class="photo" id="photo" alt="Us Together">
+
+  <div class="line" id="line1">
+    Out of all the timelines in the universe…
+  </div>
+
+  <div class="line" id="line2">
+    I’m grateful ours crossed.
+  </div>
+
+  <div class="end" id="endText">
+    And I’d choose you — every single time. ❤️
+  </div>
+
+  <button class="final-btn" id="finalBtn" onclick="goFinal()">
+    One last thing…
+  </button>
+
+</div>
+
+<script>
+
+let step = 0;
+
+const photo = document.getElementById("photo");
+const line1 = document.getElementById("line1");
+const line2 = document.getElementById("line2");
+const endText = document.getElementById("endText");
+const finalBtn = document.getElementById("finalBtn");
+
+document.body.addEventListener("click", () => {
+
+  step++;
+
+  if (step === 1) {
+    photo.classList.add("reveal");
+  }
+
+  else if (step === 2) {
+    createParticles();
+  }
+
+  else if (step === 3) {
+    line1.classList.add("show");
+  }
+
+  else if (step === 4) {
+    line2.classList.add("show");
+  }
+
+  else if (step === 5) {
+    photo.classList.add("glow");
+    endText.classList.add("show");
+  }
+
+  else if (step === 6) {
+    finalBtn.classList.add("show");
+  }
+
+});
+
+function createParticles() {
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * window.innerWidth + "px";
+    p.style.bottom = "0px";
+    p.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 8000);
+  }
+}
+
+function goFinal() {
+  window.location.href = "page14.html";
+}
+
+</script>
+
+</body>
+</html>
